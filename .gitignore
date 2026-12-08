@@ -1,0 +1,40 @@
+# Lingkungan virtual Python
+.venv/
+.venv_baru/
+.venv*/
+venv/
+
+# Cache Python & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Rahasia & konfigurasi lokal sensitif
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Bobot model & cache PyTorch
+cache_torch/
+*.pth
+*.pt
+*.h5
+
+# Log & berkas sementara
+*.log
+.DS_Store
+Thumbs.db
+
+# Data besar, dataset turunan, & berkas eksperimen arsip
+data/*
+!data/laporan/
+!data/laporan/*.csv
+
+# Dokumentasi visual / tangkapan layar lokal (dikecualikan sesuai keputusan pemilik)
+tangkapan_layar/
+
+# Berkas cadangan & catatan kerja lokal
+app_lama.py
+app_sebelum_edit.py
+.streamlit/config_sebelum_edit.toml
+catatan_grok.md

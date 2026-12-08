@@ -1,0 +1,9 @@
+Dataset,Ukuran (piksel),Model,Asli,CLAHE,Selisih,Selang 95%,Kesimpulan
+Breast,64,ResNet50,"86,36","80,55","-5,81","[-9,19; -2,25]",lebih buruk
+Breast,64,DenseNet121,"85,97","78,00","-7,98","[-12,29; -3,44]",lebih buruk
+Breast,128,ResNet50,"85,07","83,94","-1,13","[-4,73; 2,23]",tidak nyata
+Breast,128,DenseNet121,"88,10","84,56","-3,54","[-7,01; 0,31]",tidak nyata
+Pneumonia,64,ResNet50,"86,21","85,60","-0,62","[-2,58; 1,27]",tidak nyata
+Pneumonia,64,DenseNet121,"87,68","84,97","-2,70","[-4,44; -0,97]",lebih buruk
+Pneumonia,128,ResNet50,"87,61","87,68","+0,08","[-1,55; 1,68]",tidak nyata
+Pneumonia,128,DenseNet121,"89,04","88,49","-0,54","[-1,91; 0,72]",tidak nyata
