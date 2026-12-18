@@ -1,0 +1,6 @@
+Dataset,Ukuran (piksel),Euclidean L2: top-5 identik dengan cosine (%),Euclidean mentah: top-5 identik dengan cosine (%),Selisih mAP@5 rata-rata,Selisih mutlak rata-rata,Rentang selisih mAP@5
+Breast,64,"100,00","6,41","-0,52","1,57","-2,09 sampai +2,10"
+Breast,128,"100,00","8,01","+0,25","0,25","+0,00 sampai +0,43"
+Pneumonia,64,"100,00","3,73","-0,10","0,58","-1,09 sampai +0,59"
+Pneumonia,128,"100,00","3,61","-1,22","1,22","-1,58 sampai -0,73"
+Semua,64 dan 128,"100,00","5,44","-0,40","0,90","-2,09 sampai +2,10"
