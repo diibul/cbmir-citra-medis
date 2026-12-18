@@ -1,40 +1,54 @@
-# Lingkungan virtual Python
+# Lingkungan Python dan cache
 .venv/
-.venv_baru/
 .venv*/
 venv/
-
-# Cache Python & bytecode
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
+.ipynb_checkpoints/
 
-# Rahasia & konfigurasi lokal sensitif
+# Rahasia (jangan pernah diunggah)
 .env
 .env.*
+secrets.toml
 .streamlit/secrets.toml
 
-# Bobot model & cache PyTorch
+# Bobot dan log
 cache_torch/
 *.pth
 *.pt
 *.h5
-
-# Log & berkas sementara
 *.log
-.DS_Store
-Thumbs.db
 
-# Data besar, dataset turunan, & berkas eksperimen arsip
-data/*
-!data/laporan/
-!data/laporan/*.csv
-
-# Dokumentasi visual / tangkapan layar lokal (dikecualikan sesuai keputusan pemilik)
+# Data besar atau data lama (aplikasi hanya memakai data_ringan)
+data/
+data_ringan_fp16/
+capsule/
 tangkapan_layar/
 
-# Berkas cadangan & catatan kerja lokal
+# Data ringan: hanya berkas yang dibaca aplikasi yang ikut
+data_ringan/*
+!data_ringan/cache_citra224.npz
+!data_ringan/fitur_*_asli.npy
+!data_ringan/medmnist/
+data_ringan/medmnist/*
+!data_ringan/medmnist/*_gambar.npz
+!data_ringan/medmnist/*_fitur_*.npz
+!data_ringan/laporan/
+data_ringan/laporan/*
+!data_ringan/laporan/tabel*.csv
+
+# Versi lama, catatan, skrip bantu, dan hasil pemeriksaan
 app_lama.py
 app_sebelum_edit.py
+app_sebelum_data_ringan.py
 .streamlit/config_sebelum_edit.toml
 catatan_grok.md
+buat_data_ringan.py
+periksa_isi_data.py
+hasil_data_ringan.txt
+hasil_periksa_data.txt
+struktur.txt
+*.ipynb
+
+# Berkas zip tidak ikut
+*.zip

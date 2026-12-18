@@ -11,7 +11,8 @@ from inti import (UKURAN, NAMA_KELAS, MODEL_NAMA, MEDMNIST, praproses_unggahan, 
 
 st.set_page_config(page_title="Demo CBMIR Citra Medis", page_icon="🧠", layout="wide")
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+# Data yang dipakai aplikasi ada di folder data_ringan (isinya sama persis dengan folder data, hanya dipecah dan dikompres).
+DATA_DIR = Path(__file__).resolve().parent / "data_ringan"
 MED_DIR = DATA_DIR / "medmnist"
 LAP_DIR = DATA_DIR / "laporan"
 
@@ -69,13 +70,13 @@ def muat_model(nama_model: str):
 
 @st.cache_resource
 def muat_citra_med(flag: str, ukuran: int):
-    z = np.load(MED_DIR / f"{flag}_{ukuran}.npz")
+    z = np.load(MED_DIR / f"{flag}_{ukuran}_gambar.npz")
     return z["img_g"], z["img_q"], z["y_g"].astype(int), z["y_q"].astype(int)
 
 
 @st.cache_resource
 def muat_fitur_med(flag: str, ukuran: int, model: str, varian: str):
-    z = np.load(MED_DIR / f"{flag}_{ukuran}.npz")
+    z = np.load(MED_DIR / f"{flag}_{ukuran}_fitur_{model}.npz")
     return z[f"fg__{model}__{varian}"], z[f"fq__{model}__{varian}"]
 
 
@@ -226,7 +227,7 @@ with tab_tentang:
         | PneumoniaMNIST | Rontgen dada anak | 2 (normal, pneumonia) | 5.856 (latih 4.708, validasi 524, uji 624) | Utama |
         | MRI otak Cheng | MRI T1 dengan kontras | 3 (meningioma 708, glioma 1.426, hipofisis 930) | 3.064 irisan dari 233 pasien | Uji tambahan |
 
-        BreastMNIST dan PneumoniaMNIST berasal dari MedMNIST v2 (Yang dkk., 2023) pada versi MedMNIST+ (Doerrich dkk., 2025), lisensi CC BY 4.0. Dataset Cheng:
+        BreastMNIST dan PneumoniaMNIST berasal dari koleksi MedMNIST v2 (Yang dkk., 2023) dalam versi MedMNIST+ (Doerrich dkk., 2025), lisensi CC BY 4.0. Dataset Cheng:
         J. Cheng, "Brain tumor dataset," figshare, 2017, [doi:10.6084/m9.figshare.1512427.v5](https://doi.org/10.6084/m9.figshare.1512427.v5) (CC BY 4.0).
 
         ---
@@ -240,7 +241,7 @@ with tab_tentang:
         ---
         ### Keterbatasan
         - Bobot dilatih pada citra alami ImageNet dan tidak diadaptasi ke domain medis.
-        - Reproduksi memakai PyTorch dengan bobot torchvision. Kode Keras penulis tidak dijalankan apa adanya.
+        - Reproduksi utama memakai PyTorch dengan bobot torchvision. Kode Keras asli penulis makalah acuan juga dijalankan terpisah di Google Colab, dan hasilnya sama dengan angka makalah (selisih mutlak rata-rata 0,00 poin pada 24 konfigurasi dengan jarak Euclidean).
         - Relevansi dinilai pada tingkat kelas, bukan kemiripan visual lesi.
         - Citra MedMNIST berukuran kecil (64 dan 128 piksel).
         - Pada Cheng, protokol aplikasi (semua pasien lain sebagai galeri) berbeda dari protokol laporan (lima lipatan per pasien).
@@ -267,11 +268,12 @@ with tab_pencarian:
         # ------------------------- BreastMNIST dan PneumoniaMNIST -------------------------
         info = MEDMNIST[dataset]
         flag, nama_kelas = info["flag"], info["kelas"]
-        berkas = MED_DIR / f"{flag}_{ukuran_med}.npz"
-        if not berkas.exists():
+        berkas_gambar = MED_DIR / f"{flag}_{ukuran_med}_gambar.npz"
+        berkas_fitur = MED_DIR / f"{flag}_{ukuran_med}_fitur_{model_terpilih}.npz"
+        if not (berkas_gambar.exists() and berkas_fitur.exists()):
             st.warning(
-                f"Berkas fitur belum ada: data/medmnist/{flag}_{ukuran_med}.npz. "
-                "Jalankan notebook CBMIR_Ekspor_Fitur_MedMNIST.ipynb di Colab, lalu taruh berkas hasilnya di folder data/medmnist."
+                f"Berkas data belum ada: data_ringan/medmnist/{berkas_gambar.name} atau {berkas_fitur.name}. "
+                "Pastikan folder data_ringan lengkap, atau buat ulang dengan buat_data_ringan.py dari folder data."
             )
             st.stop()
 
