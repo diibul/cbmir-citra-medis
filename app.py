@@ -336,9 +336,11 @@ with tab_pencarian:
             if acuan is None:
                 st.caption("Konfigurasi ini tidak ada pada tabel laporan, sehingga tidak ada angka pembanding.")
             else:
+                # Dibulatkan dulu, dan "+ 0.0" mengubah -0.0 menjadi 0.0 agar tidak tampil "-0,00".
+                selisih = round(m['mAP@5'] - acuan, 2) + 0.0
                 st.markdown(
                     f"mAP@5 pada laporan untuk konfigurasi ini: **{koma(acuan)}%**. "
-                    f"Selisih aplikasi dikurangi laporan: **{koma(m['mAP@5'] - acuan)} poin**."
+                    f"Selisih aplikasi dikurangi laporan: **{koma(selisih)} poin**."
                 )
             st.caption("Metrik dihitung dari fitur yang sama dengan percobaan pada laporan. Definisi mengikuti kode penulis makalah acuan (Mahbod dkk., 2025).")
 
